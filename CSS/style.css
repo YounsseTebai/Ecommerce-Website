@@ -1,0 +1,539 @@
+/* ========================================
+   REWEAR - GLOBAL DESIGN SYSTEM
+======================================== */
+
+:root {
+    --color-bg: #F7F5F0;
+    --color-primary: #252522;
+    --color-muted: #85816F;
+    --color-accent: #A58C67;
+    --color-soft: #EAE7DF;
+}
+
+
+/* Global page settings */
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* Remove default button tap highlight */
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* Respect reduced motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* ========================================
+   REWEAR TOAST NOTIFICATIONS
+======================================== */
+
+#toast-container {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: min(380px, calc(100% - 32px));
+    pointer-events: none;
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    background: #FFFFFF;
+    border: 1px solid rgba(37, 37, 34, 0.08);
+    border-radius: 4px;
+    box-shadow: 0 12px 35px rgba(37, 37, 34, 0.10);
+    pointer-events: auto;
+    opacity: 0;
+    transform: translateX(30px);
+    animation: toast-enter 0.4s ease forwards;
+}
+
+.toast-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 17px;
+}
+
+.toast-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.toast-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.toast-message {
+    font-size: 12px;
+    color: #85816F;
+    line-height: 1.5;
+}
+
+.toast-close {
+    border: none;
+    background: transparent;
+    color: #85816F;
+    cursor: pointer;
+    font-size: 17px;
+    padding: 4px;
+}
+
+.toast-success .toast-icon {
+    background: #E1F0E8;
+    color: #087F5B;
+}
+
+.toast-error .toast-icon {
+    background: #F9E8E5;
+    color: #B45345;
+}
+
+.toast-warning .toast-icon {
+    background: #F5EFE2;
+    color: #A58C67;
+}
+
+
+/* Enter animation */
+
+@keyframes toast-enter {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* Exit animation */
+
+.toast.toast-exit {
+    animation: toast-exit 0.3s ease forwards;
+}
+
+@keyframes toast-exit {
+    to {
+        opacity: 0;
+        transform: translateX(25px);
+    }
+}
+
+@media (max-width: 640px) {
+    #toast-container {
+        top: 16px;
+        right: 16px;
+        left: 16px;
+        width: auto;
+    }
+}
+
+
+/* ========================================
+   REWEAR - PAGE ENTRANCE ANIMATION
+======================================== */
+
+body {
+    animation: page-enter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes page-enter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ========================================
+   HERO CONTENT ANIMATION
+======================================== */
+
+.hero-content {
+    animation: hero-reveal 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-image {
+    animation: hero-image-reveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hero-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes hero-image-reveal {
+    from {
+        opacity: 0;
+        transform: scale(1.04);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* ========================================
+   PRODUCT CARD REVEAL
+======================================== */
+
+#products-grid>article {
+    animation: product-reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#products-grid>article:nth-child(2) {
+    animation-delay: 0.08s;
+}
+
+#products-grid>article:nth-child(3) {
+    animation-delay: 0.16s;
+}
+
+#products-grid>article:nth-child(4) {
+    animation-delay: 0.24s;
+}
+
+#products-grid>article:nth-child(5) {
+    animation-delay: 0.32s;
+}
+
+#products-grid>article:nth-child(6) {
+    animation-delay: 0.40s;
+}
+
+@keyframes product-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ========================================
+   PRODUCT IMAGE HOVER
+======================================== */
+
+#products-grid article img {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#products-grid article:hover img {
+    transform: scale(1.045);
+}
+
+
+/* ========================================
+   BUTTON INTERACTIONS
+======================================== */
+
+button,
+a {
+    transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    body,
+    .hero-content,
+    .hero-image,
+    #products-grid>article {
+        animation: none !important;
+    }
+    #products-grid article img {
+        transition: none !important;
+    }
+}
+
+
+/* ========================================
+   REWEAR CINEMATIC INTRO
+======================================== */
+
+#rewear-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    overflow: hidden;
+    background: #171714;
+    color: #F7F5F0;
+}
+
+
+/* Background image */
+
+.intro-background {
+    position: absolute;
+    inset: -5%;
+    background-image: linear-gradient( rgba(20, 20, 18, 0.25), rgba(20, 20, 18, 0.55)), url("../img/intro/bg.jpg");
+    background-size: cover;
+    background-position: center 40%;
+    transform: scale(1.2);
+    animation: intro-image 5s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+
+
+/* Dark cinematic overlay */
+
+.intro-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient( 90deg, rgba(0, 0, 0, 0.45), transparent 70%);
+    opacity: 0;
+    animation: intro-overlay 1.5s ease forwards;
+}
+
+
+/* Main frame */
+
+.intro-frame {
+    position: absolute;
+    inset: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid rgba(247, 245, 240, 0.25);
+    padding: 25px 30px;
+    z-index: 2;
+}
+
+
+/* Top and bottom labels */
+
+.intro-top,
+.intro-bottom {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    font-weight: 500;
+    opacity: 0;
+    animation: intro-labels 0.8s ease 0.6s forwards;
+}
+
+
+/* Center content */
+
+.intro-center {
+    text-align: center;
+}
+
+.intro-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.45em;
+    margin-bottom: 18px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: intro-text 0.8s ease 0.8s forwards;
+}
+
+.intro-logo {
+    font-size: clamp(55px, 11vw, 145px);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    padding-left: 0.16em;
+    line-height: 1;
+    opacity: 0;
+    transform: translateY(45px);
+    filter: blur(12px);
+    animation: intro-logo 1.2s cubic-bezier(.16, 1, .3, 1) 1s forwards;
+}
+
+.intro-divider {
+    width: 0;
+    height: 1px;
+    margin: 30px auto 22px;
+    background: #B4A58A;
+    animation: intro-divider 0.8s ease 1.8s forwards;
+}
+
+.intro-tagline {
+    font-size: 9px;
+    letter-spacing: 0.38em;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: intro-text 0.8s ease 2s forwards;
+}
+
+
+/* Screen exit */
+
+.intro-wipe {
+    position: absolute;
+    inset: 0;
+    background: #F7F5F0;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    z-index: 5;
+}
+
+#rewear-intro.intro-exit .intro-wipe {
+    animation: intro-wipe 0.9s cubic-bezier(.76, 0, .24, 1) forwards;
+}
+
+#rewear-intro.intro-exit {
+    animation: intro-remove 0.1s linear 0.9s forwards;
+}
+
+
+/* Animations */
+
+@keyframes intro-image {
+    to {
+        transform: scale(1);
+    }
+}
+
+@keyframes intro-overlay {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes intro-labels {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes intro-text {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes intro-logo {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes intro-divider {
+    to {
+        width: 100px;
+    }
+}
+
+@keyframes intro-wipe {
+    to {
+        transform: scaleY(1);
+    }
+}
+
+@keyframes intro-remove {
+    to {
+        visibility: hidden;
+    }
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .intro-frame {
+        inset: 15px;
+        padding: 18px 12px;
+    }
+    .intro-top,
+    .intro-bottom {
+        font-size: 7px;
+        letter-spacing: 0.12em;
+    }
+    .intro-tagline {
+        font-size: 8px;
+        letter-spacing: 0.2em;
+    }
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    #rewear-intro * {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+    }
+}
+
+
+/* ========================================
+   INTRO FULLSCREEN FIX
+======================================== */
+
+html:has(#rewear-intro),
+body:has(#rewear-intro) {
+    width: 100%;
+    min-height: 100%;
+    overflow: hidden !important;
+}
+
+#rewear-intro {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.intro-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.intro-frame {
+    box-sizing: border-box;
+}

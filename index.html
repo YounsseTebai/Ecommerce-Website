@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- TailwindCss -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="CSS/style.css">
     <!-- Font Awesome 6.5 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer"
     />
@@ -29,10 +30,53 @@
         }
     </style>
     <script src=""></script>
-    <title>Elixo - Home</title>
+    <title>REWEAR - Home</title>
 </head>
 
 <body class="font-[Geom]">
+    <!-- CINEMATIC BRAND INTRO -->
+    <div id="rewear-intro">
+
+        <div class="intro-background"></div>
+
+        <div class="intro-overlay"></div>
+
+        <div class="intro-frame">
+
+            <div class="intro-top">
+                <span>EST. 2026</span>
+                <span>PRE-LOVED FASHION</span>
+            </div>
+
+            <div class="intro-center">
+
+                <p class="intro-eyebrow">
+                    A SECOND LIFE.
+                </p>
+
+                <h1 class="intro-logo">
+                    REWEAR
+                </h1>
+
+                <div class="intro-divider"></div>
+
+                <p class="intro-tagline">
+                    PRE-LOVED. RE-IMAGINED.
+                </p>
+
+            </div>
+
+            <div class="intro-bottom">
+                <span>NEW PERSPECTIVE</span>
+                <span>01 — 01</span>
+            </div>
+
+        </div>
+
+        <div class="intro-wipe"></div>
+
+    </div>
+    <div id="toast-container"></div>
     <!-- Header -->
     <header class="sticky top-0 z-50 bg-[#F7F5F0]/95 backdrop-blur-md border-b border-[#252522]/10">
         <div class="max-w-7xl mx-auto px-5 lg:px-10">
@@ -47,8 +91,9 @@
                 <nav class="hidden md:flex items-center gap-9 text-sm font-medium text-[#252522]">
                     <a href="index.html" class="hover:text-[#A58C67] transition">Home</a>
                     <a href="product-page.html" class="hover:text-[#A58C67] transition">Shop</a>
-                    <a href="product-page.html?category=men" class="hover:text-[#A58C67] transition">Men</a>
-                    <a href="product-page.html?category=women" class="hover:text-[#A58C67] transition">Women</a>
+                    <a href="men-page.html" class="hover:text-[#A58C67] transition">Men</a>
+                    <a href="women-page.html" class="hover:text-[#A58C67] transition">Women</a>
+                    <a href="shoes-page.html" class="hover:text-[#A58C67] transition">Shoes</a>
                     <a href="contact-page.html" class="hover:text-[#A58C67] transition">Contact</a>
                 </nav>
 
@@ -60,9 +105,9 @@
 
                     <a href="cart-page.html" aria-label="Shopping cart" class="relative hover:text-[#A58C67] transition">
                         <i class="fa-solid fa-bag-shopping text-lg"></i>
-                        <span class="absolute -top-2 -right-2 bg-[#A58C67] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">
-            0
-          </span>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-[#A58C67] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">
+    0
+</span>
                     </a>
 
                     <!-- Mobile Menu Button -->
@@ -76,8 +121,9 @@
             <nav id="mobile-menu" class="hidden md:hidden border-t border-[#252522]/10 py-5 space-y-4">
                 <a href="index.html" class="block text-sm">Home</a>
                 <a href="product-page.html" class="block text-sm">Shop</a>
-                <a href="product-page.html?category=men" class="block text-sm">Men</a>
-                <a href="product-page.html?category=women" class="block text-sm">Women</a>
+                <a href="men-page.html" class="block text-sm">Men</a>
+                <a href="women-page.html" class="block text-sm">Women</a>
+                <a href="shoes-page.html" class="block text-sm">Shoes</a>
                 <a href="contact-page.html" class="block text-sm">Contact</a>
             </nav>
         </div>
@@ -89,7 +135,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
 
                 <!-- Text -->
-                <div class="max-w-xl">
+                <div class="max-w-xl hero-content">
                     <span class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] uppercase text-[#A58C67] mb-6">
           <span class="w-8 h-px bg-[#A58C67]"></span> Second-hand fashion
                     </span>
@@ -128,7 +174,7 @@
                 </div>
 
                 <!-- Image -->
-                <div class="relative">
+                <div class="relative hero-image">
                     <div class="absolute -top-5 -right-5 w-32 h-32 bg-[#E8E1D5] rounded-full"></div>
 
                     <img src="img/hero_image.jpg" alt="Second-hand fashion collection" class="relative z-10 w-full h-[420px] md:h-[560px] object-cover rounded-sm" />
@@ -165,7 +211,7 @@
             <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
 
                 <!-- Men -->
-                <a href="product-page.html?category=men" class="group">
+                <a href="men-page.html" class="group">
                     <div class="relative overflow-hidden bg-[#F7F5F0]">
                         <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=700&q=85" alt="Men's fashion" class="w-full h-64 md:h-96 object-cover transition duration-700 group-hover:scale-105">
                         <div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition"></div>
@@ -174,7 +220,7 @@
                 </a>
 
                 <!-- Women -->
-                <a href="product-page.html?category=women" class="group">
+                <a href="women-page.html" class="group">
                     <div class="relative overflow-hidden bg-[#F7F5F0]">
                         <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85" alt="Women's fashion" class="w-full h-64 md:h-96 object-cover transition duration-700 group-hover:scale-105">
                         <div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition"></div>
@@ -183,7 +229,7 @@
                 </a>
 
                 <!-- Shoes -->
-                <a href="product-page.html?category=shoes" class="group">
+                <a href="shoes-page.html" class="group">
                     <div class="relative overflow-hidden bg-[#F7F5F0]">
                         <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85" alt="Shoes" class="w-full h-64 md:h-96 object-cover transition duration-700 group-hover:scale-105">
                         <div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition"></div>
@@ -426,9 +472,9 @@
                     <h3 class="text-sm font-semibold tracking-wider uppercase">Shop</h3>
                     <ul class="mt-6 space-y-4 text-sm text-white/60">
                         <li><a href="product-page.html" class="hover:text-white transition">All Products</a></li>
-                        <li><a href="product-page.html?category=men" class="hover:text-white transition">Men</a></li>
-                        <li><a href="product-page.html?category=women" class="hover:text-white transition">Women</a></li>
-                        <li><a href="product-page.html?category=shoes" class="hover:text-white transition">Shoes</a></li>
+                        <li><a href="men-page.html" class="hover:text-white transition">Men</a></li>
+                        <li><a href="women-page.html" class="hover:text-white transition">Women</a></li>
+                        <li><a href="shoes-page.html" class="hover:text-white transition">Shoes</a></li>
                     </ul>
                 </div>
 
@@ -438,8 +484,8 @@
                     <ul class="mt-6 space-y-4 text-sm text-white/60">
                         <li><a href="#" class="hover:text-white transition">About Us</a></li>
                         <li><a href="contact-page.html" class="hover:text-white transition">Contact</a></li>
-                        <li><a href="#" class="hover:text-white transition">Shipping Information</a></li>
-                        <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="terms-condition.html" class="hover:text-white transition">Terms and Conditions</a></li>
+                        <li><a href="Privacy-page.html" class="hover:text-white transition">Privacy Policy</a></li>
                     </ul>
                 </div>
 
@@ -472,6 +518,7 @@
 
         </div>
     </footer>
+
     <script src="JS/index.js"></script>
 
 </body>

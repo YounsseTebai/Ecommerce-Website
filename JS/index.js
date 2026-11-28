@@ -14,163 +14,191 @@ if (menuButton && mobileMenu) {
     });
 }
 
+// Update Shopping Cart Counter
+function updateCartCount() {
+    const cartCountElement = document.getElementById("cart-count");
 
-// ========================================
-// PRODUCT SEARCH & FILTERS
-// ========================================
-
-const searchInput = document.getElementById("product-search");
-const filterButtons = document.querySelectorAll("[data-filter]");
-const products = document.querySelectorAll("#products article");
-
-const sizeFilter = document.getElementById("size-filter");
-const maxPriceInput = document.getElementById("max-price");
-const noProducts = document.getElementById("no-products");
-
-let activeCategory = "all";
-
-// Filter products
-function filterProducts() {
-    const searchValue = searchInput ?
-        searchInput.value.toLowerCase().trim() :
-        "";
-
-    const selectedSize = sizeFilter ? sizeFilter.value : "all";
-    const maxPrice = maxPriceInput ? maxPriceInput.value : "";
-
-    products.forEach((product) => {
-        const name = product.dataset.name.toLowerCase();
-        const category = product.dataset.category;
-        const size = product.dataset.size;
-        const price = Number(product.dataset.price);
-
-        const matchesSearch = name.includes(searchValue);
-
-        const matchesCategory =
-            activeCategory === "all" ||
-            category === activeCategory;
-
-        const matchesSize =
-            selectedSize === "all" ||
-            size === selectedSize;
-
-        const matchesPrice =
-            maxPrice === "" ||
-            price <= Number(maxPrice);
-
-        const isVisible =
-            matchesSearch &&
-            matchesCategory &&
-            matchesSize &&
-            matchesPrice;
-
-        product.classList.toggle("hidden", !isVisible);
-    });
-
-    // No products message
-    const visibleProducts = [...products].filter(
-        product => !product.classList.contains("hidden")
-    );
-    // Update products counter
-    const productsCount = document.getElementById("products-count");
-
-    if (productsCount) {
-        const count = visibleProducts.length;
-
-        productsCount.textContent =
-            `${count} ${count === 1 ? "item" : "items"} available`;
+    if (!cartCountElement) {
+        return;
     }
 
-    if (noProducts) {
-        noProducts.classList.toggle(
-            "hidden",
-            visibleProducts.length !== 0
-        );
+    const cart = JSON.parse(localStorage.getItem("rewear-cart")) || [];
+
+    const totalItems = cart.reduce((total, item) => {
+        return total + Number(item.quantity || 0);
+    }, 0);
+
+    cartCountElement.textContent = totalItems;
+}
+
+// Update counter when page loads
+updateCartCount();
+
+
+
+
+// ========================================
+// DYNAMIC PRODUCT DETAILS
+// ========================================
+
+(function() {
+
+    const mainImage = document.getElementById("main-product-image");
+
+    // Run only on product details page
+    if (!mainImage || typeof productData === "undefined") return;
+
+    // Get product ID from URL
+    const params = new URLSearchParams(window.location.search);
+    const productId = Number(params.get("id"));
+
+    const product = productData.find(item => item.id === productId);
+
+    // HTML elements
+    const nameElement = document.getElementById("product-name");
+    const priceElement = document.getElementById("product-price");
+    const categoryElement = document.getElementById("product-category");
+    const descriptionElement = document.getElementById("product-description");
+
+    const thumbnailsContainer = document.getElementById("product-thumbnails");
+    const sizeContainer = document.getElementById("size-options");
+    const errorMessage = document.getElementById("product-error");
+
+    const addToCartButton = document.getElementById("add-to-cart");
+
+    // Check if product exists
+    if (!product) {
+        if (errorMessage) {
+            errorMessage.classList.remove("hidden");
+        }
+
+        if (addToCartButton) {
+            addToCartButton.disabled = true;
+        }
+
+        return;
     }
-}
 
-// Search event
-if (searchInput) {
-    searchInput.addEventListener("input", filterProducts);
-}
+    // ========================================
+    // PRODUCT INFORMATION
+    // ========================================
 
-// Size event
-if (sizeFilter) {
-    sizeFilter.addEventListener("change", filterProducts);
-}
+    nameElement.textContent = product.name;
+    priceElement.textContent = product.price;
+    categoryElement.textContent = product.category;
+    descriptionElement.textContent = product.description;
 
-// Price event
-if (maxPriceInput) {
-    maxPriceInput.addEventListener("input", filterProducts);
-}
+    // ========================================
+    // MAIN PRODUCT IMAGE
+    // ========================================
 
-// Category filter events
-filterButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-        activeCategory = button.dataset.filter;
+    mainImage.src = product.images[0];
+    mainImage.alt = product.name;
 
-        filterButtons.forEach((item) => {
-            item.classList.remove("bg-[#252522]", "text-white");
-            item.classList.add(
-                "border",
-                "border-[#252522]/15",
-                "text-[#252522]"
+    // ========================================
+    // PRODUCT IMAGE THUMBNAILS
+    // ========================================
+
+    thumbnailsContainer.innerHTML = "";
+
+    product.images.forEach((image, index) => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "product-thumbnail border border-[#252522]/10 overflow-hidden";
+        button.dataset.image = image;
+
+        button.innerHTML = `
+            <img
+                src="${image}"
+                alt="${product.name} image ${index + 1}"
+                class="w-20 h-24 object-cover"
+            >
+        `;
+
+        if (index === 0) {
+            button.classList.add("border-[#A58C67]", "border-2");
+        }
+
+        button.addEventListener("click", () => {
+
+            mainImage.src = image;
+
+            thumbnailsContainer.querySelectorAll(".product-thumbnail")
+                .forEach(item => {
+                    item.classList.remove(
+                        "border-[#A58C67]",
+                        "border-2"
+                    );
+
+                    item.classList.add("border-[#252522]/10");
+                });
+
+            button.classList.remove("border-[#252522]/10");
+
+            button.classList.add(
+                "border-[#A58C67]",
+                "border-2"
             );
+
         });
 
-        button.classList.remove(
-            "border",
-            "border-[#252522]/15",
-            "text-[#252522]"
-        );
+        thumbnailsContainer.appendChild(button);
 
-        button.classList.add("bg-[#252522]", "text-white");
-
-        filterProducts();
     });
-});
 
+    // ========================================
+    // PRODUCT SIZE SELECTION
+    // ========================================
 
+    sizeContainer.innerHTML = "";
 
-// ========================================
-// PRODUCT IMAGE GALLERY
-// ========================================
+    product.sizes.forEach(size => {
 
-const mainProductImage = document.getElementById("main-product-image");
-const productThumbnails = document.querySelectorAll(".product-thumbnail");
+        const button = document.createElement("button");
 
-if (mainProductImage && productThumbnails.length > 0) {
-    productThumbnails.forEach((thumbnail) => {
-        thumbnail.addEventListener("click", () => {
-            const newImage = thumbnail.dataset.image;
+        button.type = "button";
+        button.textContent = size;
+        button.dataset.size = size;
 
-            if (newImage) {
-                mainProductImage.src = newImage;
-            }
+        button.className =
+            "size-option border border-[#252522]/20 px-5 py-3 text-sm transition";
+
+        button.addEventListener("click", () => {
+
+            sizeContainer.querySelectorAll(".size-option")
+                .forEach(option => {
+                    option.classList.remove(
+                        "bg-[#252522]",
+                        "text-white"
+                    );
+
+                    option.classList.add(
+                        "border",
+                        "border-[#252522]/20"
+                    );
+                });
+
+            button.classList.remove(
+                "border",
+                "border-[#252522]/20"
+            );
+
+            button.classList.add(
+                "bg-[#252522]",
+                "text-white"
+            );
+
         });
+
+        sizeContainer.appendChild(button);
+
     });
-}
 
-// ========================================
-// PRODUCT SIZE SELECTION
-// ========================================
+})();
 
-const sizeOptions = document.querySelectorAll(".size-option");
 
-sizeOptions.forEach((button) => {
-    button.addEventListener("click", () => {
-
-        // Reset all sizes
-        sizeOptions.forEach((option) => {
-            option.classList.remove("bg-[#252522]", "text-white");
-            option.classList.add("border", "border-[#252522]/20");
-        });
-
-        // Activate selected size
-        button.classList.remove("border", "border-[#252522]/20");
-        button.classList.add("bg-[#252522]", "text-white");
-    });
-});
 
 
 // ========================================
@@ -224,7 +252,22 @@ if (addToCartButton) {
         const selectedSize = document.querySelector(".size-option.bg-\\[\\#252522\\]");
 
         if (!selectedSize) {
-            alert("Please select a size first.");
+
+            window.showToast(
+                "warning",
+                "Select a size",
+                "Please choose your size before adding this item."
+            );
+
+            const sizeContainer = document.getElementById("size-options");
+
+            if (sizeContainer) {
+                sizeContainer.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            }
+
             return;
         }
 
@@ -251,7 +294,12 @@ if (addToCartButton) {
 
         localStorage.setItem("rewear-cart", JSON.stringify(cart));
 
-        alert("Product added to cart!");
+        updateCartCount();
+        window.showToast(
+            "success",
+            "Added to your bag",
+            `${productName} · Size ${size}`
+        );
     });
 }
 
@@ -373,36 +421,91 @@ if (cartItemsContainer) {
             `${totalItems} ${totalItems === 1 ? "Item" : "Items"}`;
     }
 
-    // Remove product
-    // Cart actions
+
+    // ========================================
+    // CART ACTIONS
+    // ========================================
+
     cartItemsContainer.addEventListener("click", (event) => {
 
         const removeButton = event.target.closest(".remove-cart-item");
         const increaseButton = event.target.closest(".increase-cart-quantity");
         const decreaseButton = event.target.closest(".decrease-cart-quantity");
 
+        // REMOVE PRODUCT
         if (removeButton) {
+
             const index = Number(removeButton.dataset.index);
+            const removedProduct = cart[index];
+
+            if (!removedProduct) return;
+
             cart.splice(index, 1);
+
+            window.showToast(
+                "success",
+                "Item removed",
+                `${removedProduct.name} has been removed from your bag.`
+            );
         }
 
+        // INCREASE QUANTITY
         if (increaseButton) {
+
             const index = Number(increaseButton.dataset.index);
+
+            if (!cart[index]) return;
+
             cart[index].quantity++;
+
+            window.showToast(
+                "success",
+                "Quantity updated",
+                `${cart[index].name} quantity increased.`
+            );
         }
 
+        // DECREASE QUANTITY
         if (decreaseButton) {
+
             const index = Number(decreaseButton.dataset.index);
 
+            if (!cart[index]) return;
+
             if (cart[index].quantity > 1) {
+
                 cart[index].quantity--;
+
+                window.showToast(
+                    "success",
+                    "Quantity updated",
+                    `${cart[index].name} quantity decreased.`
+                );
+
+            } else {
+
+                window.showToast(
+                    "warning",
+                    "Minimum quantity",
+                    "Quantity cannot be less than 1."
+                );
+
             }
         }
 
-        localStorage.setItem("rewear-cart", JSON.stringify(cart));
+        localStorage.setItem(
+            "rewear-cart",
+            JSON.stringify(cart)
+        );
+
+        updateCartCount();
 
         renderCart();
+
     });
+
+    renderCart();
+
     renderCart();
 }
 
@@ -531,3 +634,489 @@ if (checkoutForm) {
         window.location.href = "order-success.html";
     });
 }
+
+
+
+// ========================================
+// ACCOUNT PAGE - LOGIN & REGISTER TABS
+// ========================================
+
+const loginTab = document.getElementById("login-tab");
+const registerTab = document.getElementById("register-tab");
+
+const loginPanel = document.getElementById("login-panel");
+const registerPanel = document.getElementById("register-panel");
+
+const showRegister = document.getElementById("show-register");
+const showLogin = document.getElementById("show-login");
+
+function showLoginPanel() {
+    if (!loginPanel || !registerPanel) return;
+
+    loginPanel.classList.remove("hidden");
+    registerPanel.classList.add("hidden");
+
+    loginTab.classList.add("border-[#A58C67]", "font-semibold", "text-[#252522]");
+    loginTab.classList.remove("border-transparent", "text-[#85816F]");
+
+    registerTab.classList.remove("border-[#A58C67]", "font-semibold", "text-[#252522]");
+    registerTab.classList.add("border-transparent", "text-[#85816F]");
+}
+
+function showRegisterPanel() {
+    if (!loginPanel || !registerPanel) return;
+
+    registerPanel.classList.remove("hidden");
+    loginPanel.classList.add("hidden");
+
+    registerTab.classList.add("border-[#A58C67]", "font-semibold", "text-[#252522]");
+    registerTab.classList.remove("border-transparent", "text-[#85816F]");
+
+    loginTab.classList.remove("border-[#A58C67]", "font-semibold", "text-[#252522]");
+    loginTab.classList.add("border-transparent", "text-[#85816F]");
+}
+
+if (loginTab && registerTab && loginPanel && registerPanel) {
+    loginTab.addEventListener("click", showLoginPanel);
+    registerTab.addEventListener("click", showRegisterPanel);
+
+    showRegister.addEventListener("click", showRegisterPanel);
+    showLogin.addEventListener("click", showLoginPanel);
+}
+
+
+
+
+// ========================================
+// CONTACT PAGE - FORM
+// ========================================
+
+const contactForm = document.getElementById("contact-form");
+
+if (contactForm) {
+    contactForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const name = document.getElementById("contact-name").value.trim();
+        const email = document.getElementById("contact-email").value.trim();
+        const subject = document.getElementById("contact-subject").value.trim();
+        const message = document.getElementById("contact-message").value.trim();
+
+        if (!name || !email || !subject || !message) {
+            alert("Please fill in all fields.");
+            return;
+        }
+
+        alert("Thank you! Your message has been received.");
+
+        contactForm.reset();
+    });
+}
+
+
+
+/* ========================================
+   REWEAR PRODUCT SYSTEM
+======================================== */
+
+(function() {
+
+    const grid = document.getElementById("products-grid");
+
+    // Run only on product collection pages
+    if (!grid || typeof productData === "undefined") return;
+
+    const searchInput = document.getElementById("product-search");
+    const sizeFilter = document.getElementById("size-filter");
+    const maxPriceInput = document.getElementById("max-price");
+    const productsCount = document.getElementById("products-count");
+    const noProducts = document.getElementById("no-products");
+
+    const filterButtons = document.querySelectorAll("[data-filter]");
+
+    const currentPage = window.location.pathname
+        .split("/")
+        .pop()
+        .toLowerCase();
+
+    let activeCategory = "all";
+
+    if (currentPage === "men-page.html") {
+        activeCategory = "men";
+    } else if (currentPage === "women-page.html") {
+        activeCategory = "women";
+    } else if (currentPage === "shoes-page.html") {
+        activeCategory = "shoes";
+    }
+
+    // Render product cards
+    function renderProducts(items) {
+
+        grid.innerHTML = items.map(product => `
+            <article
+                class="group"
+                data-name="${product.name}"
+                data-category="${product.category}"
+                data-price="${product.price}"
+                data-size="${product.sizes.join(",")}"
+            >
+                <a href="Product-view-page.html?id=${product.id}">
+
+                    <div class="aspect-[4/5] overflow-hidden bg-[#EAE7DF]">
+                        <img
+                            src="${product.images[0]}"
+                            alt="${product.name}"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <h3 class="mt-4 text-sm font-medium">
+                        ${product.name}
+                    </h3>
+
+                    <p class="mt-1 text-sm text-[#85816F]">
+                        ${product.category}
+                    </p>
+
+                    <p class="mt-2 text-sm text-[#85816F]">
+                        Sizes: ${product.sizes.join(", ")}
+                    </p>
+
+                    <p class="mt-2 font-semibold">
+                        ${product.price} MAD
+                    </p>
+
+                </a>
+            </article>
+        `).join("");
+    }
+
+    // Filter products
+    function filterProducts() {
+
+        const searchValue = searchInput ?
+            searchInput.value.toLowerCase().trim() :
+            "";
+
+        const selectedSize = sizeFilter ?
+            sizeFilter.value :
+            "all";
+
+        const maxPrice = maxPriceInput ?
+            maxPriceInput.value :
+            "";
+
+        const filteredProducts = productData.filter(product => {
+
+            const matchesCategory =
+                activeCategory === "all" ||
+                product.category === activeCategory;
+
+            const matchesSearch =
+                product.name.toLowerCase().includes(searchValue);
+
+            const matchesSize =
+                selectedSize === "all" ||
+                product.sizes.includes(selectedSize);
+
+            const matchesPrice =
+                maxPrice === "" ||
+                product.price <= Number(maxPrice);
+
+            return (
+                matchesCategory &&
+                matchesSearch &&
+                matchesSize &&
+                matchesPrice
+            );
+        });
+
+        // Update product cards
+        renderProducts(filteredProducts);
+
+        // Update counter
+        if (productsCount) {
+            const count = filteredProducts.length;
+
+            productsCount.textContent =
+                `${count} ${count === 1 ? "item" : "items"} available`;
+        }
+
+        // Show or hide empty message
+        if (noProducts) {
+            noProducts.classList.toggle(
+                "hidden",
+                filteredProducts.length > 0
+            );
+        }
+    }
+
+    // Search
+    if (searchInput) {
+        searchInput.addEventListener("input", filterProducts);
+    }
+
+    // Size filter
+    if (sizeFilter) {
+        sizeFilter.addEventListener("change", filterProducts);
+    }
+
+    // Price filter
+    if (maxPriceInput) {
+        maxPriceInput.addEventListener("input", filterProducts);
+    }
+
+    // Category buttons
+    filterButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            // Fixed category pages should not change category
+            if (
+                currentPage.endsWith("men-page.html") ||
+                currentPage.endsWith("women-page.html") ||
+                currentPage.endsWith("shoes-page.html")
+            ) {
+                return;
+            }
+
+            activeCategory = button.dataset.filter;
+
+            filterButtons.forEach(item => {
+                item.classList.remove("bg-[#252522]", "text-white");
+                item.classList.add(
+                    "border",
+                    "border-[#252522]/15",
+                    "text-[#252522]"
+                );
+            });
+
+            button.classList.remove(
+                "border",
+                "border-[#252522]/15",
+                "text-[#252522]"
+            );
+
+            button.classList.add("bg-[#252522]", "text-white");
+
+            filterProducts();
+        });
+    });
+
+    // Initial display
+    filterProducts();
+
+})();
+
+
+/* ========================================
+   ORDER NOW
+======================================== */
+
+const orderNowButton = document.getElementById("order-now");
+
+if (orderNowButton) {
+
+    orderNowButton.addEventListener("click", () => {
+
+        const nameElement = document.getElementById("product-name");
+        const priceElement = document.getElementById("product-price");
+        const imageElement = document.getElementById("main-product-image");
+        const quantityElement = document.getElementById("product-quantity");
+
+        const selectedSize = document.querySelector(
+            ".size-option.bg-\\[\\#252522\\]"
+        );
+
+        if (!selectedSize) {
+
+            window.showToast(
+                "warning",
+                "Select a size",
+                "Please choose your size before continuing."
+            );
+
+            const sizeContainer = document.getElementById("size-options");
+
+            if (sizeContainer) {
+                sizeContainer.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            }
+
+            return;
+        }
+
+        const productName = nameElement.textContent.trim();
+        const productPrice = Number(priceElement.textContent);
+        const productImage = imageElement.src;
+        const quantity = Number(quantityElement.textContent);
+        const size = selectedSize.dataset.size;
+
+        if (!productName ||
+            !Number.isFinite(productPrice) ||
+            productPrice <= 0 ||
+            !Number.isInteger(quantity) ||
+            quantity < 1
+        ) {
+            alert("Invalid product information.");
+            return;
+        }
+
+        const cartItem = {
+            id: `${productName}-${size}`,
+            name: productName,
+            price: productPrice,
+            image: productImage,
+            size: size,
+            quantity: quantity
+        };
+
+        let cart = JSON.parse(localStorage.getItem("rewear-cart")) || [];
+
+        const existingItem = cart.find(item => item.id === cartItem.id);
+
+        if (existingItem) {
+            existingItem.quantity += quantity;
+        } else {
+            cart.push(cartItem);
+        }
+
+        localStorage.setItem("rewear-cart", JSON.stringify(cart));
+
+        window.location.href = "checkout-page.html";
+
+    });
+
+}
+
+
+/* ========================================
+   REWEAR TOAST SYSTEM
+======================================== */
+
+(function() {
+
+    const container = document.getElementById("toast-container");
+
+    if (!container) return;
+
+    window.showToast = function(
+        type,
+        title,
+        message,
+        duration = 3500
+    ) {
+
+        const settings = {
+            success: {
+                icon: "fa-check"
+            },
+            error: {
+                icon: "fa-exclamation"
+            },
+            warning: {
+                icon: "fa-exclamation-triangle"
+            }
+        };
+
+        const config = settings[type] || settings.success;
+
+        const toast = document.createElement("div");
+
+        toast.className = `toast toast-${type}`;
+
+        const icon = document.createElement("div");
+        icon.className = "toast-icon";
+
+        const iconElement = document.createElement("i");
+        iconElement.className = `fas ${config.icon}`;
+
+        icon.appendChild(iconElement);
+
+        const content = document.createElement("div");
+        content.className = "toast-content";
+
+        const titleElement = document.createElement("div");
+        titleElement.className = "toast-title";
+        titleElement.textContent = title;
+
+        const messageElement = document.createElement("div");
+        messageElement.className = "toast-message";
+        messageElement.textContent = message;
+
+        content.append(titleElement, messageElement);
+
+        const closeButton = document.createElement("button");
+        closeButton.className = "toast-close";
+        closeButton.type = "button";
+        closeButton.innerHTML = "&times;";
+        closeButton.setAttribute("aria-label", "Close notification");
+
+        toast.append(icon, content, closeButton);
+
+        container.appendChild(toast);
+
+        let removed = false;
+
+        function removeToast() {
+
+            if (removed) return;
+
+            removed = true;
+
+            toast.classList.add("toast-exit");
+
+            toast.addEventListener("animationend", () => {
+                toast.remove();
+            }, { once: true });
+
+        }
+
+        closeButton.addEventListener("click", removeToast);
+
+        if (duration > 0) {
+            setTimeout(removeToast, duration);
+        }
+
+    };
+
+})();
+
+
+
+
+/* ========================================
+   REWEAR INTRO CONTROLLER
+======================================== */
+
+(function() {
+
+    const intro = document.getElementById("rewear-intro");
+
+    if (!intro) return;
+
+    const introKey = "rewear-intro-shown";
+
+    // Skip if already shown in this session
+    if (sessionStorage.getItem(introKey)) {
+        intro.remove();
+        return;
+    }
+
+    sessionStorage.setItem(introKey, "true");
+
+    // Start cinematic exit
+    setTimeout(function() {
+
+        intro.classList.add("intro-exit");
+
+        setTimeout(function() {
+            intro.remove();
+        }, 1000);
+
+    }, 6000);
+
+})();
