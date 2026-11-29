@@ -77,301 +77,441 @@
 
     </div>
     <div id="toast-container"></div>
-    <!-- Header -->
+
+
+
+    <!-- HEADER -->
     <header class="sticky top-0 z-50 bg-[#F7F5F0]/95 backdrop-blur-md border-b border-[#252522]/10">
+
         <div class="max-w-7xl mx-auto px-5 lg:px-10">
-            <div class="h-20 flex items-center justify-between">
+
+            <div class="h-[76px] flex items-center justify-between">
 
                 <!-- Logo -->
-                <a href="index.html" class="text-3xl font-bold tracking-tighter text-[#252522]">
-        REWEAR<span class="text-[#A58C67]">.</span>
-      </a>
+                <a href="index.html" class="text-[27px] font-semibold tracking-[-0.07em] text-[#252522]">
+                REWEAR<span class="text-[#A58C67]">.</span>
+            </a>
 
                 <!-- Desktop Navigation -->
-                <nav class="hidden md:flex items-center gap-9 text-sm font-medium text-[#252522]">
-                    <a href="index.html" class="hover:text-[#A58C67] transition">Home</a>
-                    <a href="product-page.html" class="hover:text-[#A58C67] transition">Shop</a>
-                    <a href="men-page.html" class="hover:text-[#A58C67] transition">Men</a>
-                    <a href="women-page.html" class="hover:text-[#A58C67] transition">Women</a>
-                    <a href="shoes-page.html" class="hover:text-[#A58C67] transition">Shoes</a>
-                    <a href="contact-page.html" class="hover:text-[#A58C67] transition">Contact</a>
+                <nav class="hidden md:flex items-center gap-8 text-[13px] font-medium text-[#252522]">
+
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="product-page.html" class="nav-link">Shop</a>
+                    <a href="men-page.html" class="nav-link">Men</a>
+                    <a href="women-page.html" class="nav-link">Women</a>
+                    <a href="shoes-page.html" class="nav-link">Shoes</a>
+                    <a href="contact-page.html" class="nav-link">Contact</a>
+
                 </nav>
 
                 <!-- Actions -->
                 <div class="flex items-center gap-5 text-[#252522]">
-                    <a href="Account-page.html" aria-label="Account" class="hover:text-[#A58C67] transition">
-                        <i class="fa-regular fa-user text-lg"></i>
+
+                    <!-- Account -->
+                    <a href="Account-page.html" aria-label="My account" class="header-icon">
+                        <i class="fa-regular fa-user"></i>
                     </a>
 
-                    <a href="cart-page.html" aria-label="Shopping cart" class="relative hover:text-[#A58C67] transition">
-                        <i class="fa-solid fa-bag-shopping text-lg"></i>
-                        <span id="cart-count" class="absolute -top-2 -right-2 bg-[#A58C67] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">
-    0
-</span>
+                    <!-- Cart -->
+                    <a href="cart-page.html" aria-label="Shopping cart" class="header-icon relative">
+
+                        <i class="fa-solid fa-bag-shopping"></i>
+
+                        <span id="cart-count" class="absolute -top-2 -right-2 min-w-[17px] h-[17px] px-1 rounded-full bg-[#A58C67] text-white text-[9px] font-medium flex items-center justify-center">
+                        0
+                    </span>
+
                     </a>
 
                     <!-- Mobile Menu Button -->
-                    <button id="mobile-menu-button" class="md:hidden text-xl" aria-label="Open menu" aria-expanded="false">
-          <i class="fa-solid fa-bars"></i>
-        </button>
+                    <button id="mobile-menu-button" type="button" class="md:hidden text-lg text-[#252522] hover:text-[#A58C67] transition cursor-pointer" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
                 </div>
+
             </div>
 
             <!-- Mobile Navigation -->
-            <nav id="mobile-menu" class="hidden md:hidden border-t border-[#252522]/10 py-5 space-y-4">
-                <a href="index.html" class="block text-sm">Home</a>
-                <a href="product-page.html" class="block text-sm">Shop</a>
-                <a href="men-page.html" class="block text-sm">Men</a>
-                <a href="women-page.html" class="block text-sm">Women</a>
-                <a href="shoes-page.html" class="block text-sm">Shoes</a>
-                <a href="contact-page.html" class="block text-sm">Contact</a>
+            <nav id="mobile-menu" class="hidden md:hidden border-t border-[#252522]/10 py-5 space-y-5">
+
+                <a href="index.html" class="mobile-nav-link">Home</a>
+                <a href="product-page.html" class="mobile-nav-link">Shop</a>
+                <a href="men-page.html" class="mobile-nav-link">Men</a>
+                <a href="women-page.html" class="mobile-nav-link">Women</a>
+                <a href="shoes-page.html" class="mobile-nav-link">Shoes</a>
+                <a href="contact-page.html" class="mobile-nav-link">Contact</a>
+
             </nav>
+
         </div>
+
     </header>
+
+
 
     <!-- HERO SECTION -->
     <section class="bg-[#F7F5F0] overflow-hidden">
-        <div class="max-w-7xl mx-auto px-5 lg:px-10 py-12 md:py-20">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+        <div class="max-w-7xl mx-auto px-5 lg:px-10 py-14 md:py-20 lg:py-24">
 
-                <!-- Text -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-20 items-center">
+
+                <!-- TEXT CONTENT -->
                 <div class="max-w-xl hero-content">
-                    <span class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] uppercase text-[#A58C67] mb-6">
-          <span class="w-8 h-px bg-[#A58C67]"></span> Second-hand fashion
-                    </span>
 
-                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] text-[#252522]">
+                    <div class="flex items-center gap-3 mb-7">
+                        <span class="w-8 h-px bg-[#A58C67]"></span>
+                        <span class="text-[10px] font-semibold tracking-[0.25em] uppercase text-[#A58C67]">
+                        Second-hand fashion
+                    </span>
+                    </div>
+
+                    <h1 class="text-5xl sm:text-6xl lg:text-[76px] font-semibold tracking-[-0.055em] leading-[1.02] text-[#252522]">
                         Good style.
-                        <span class="block text-[#A58C67]">Second life.</span>
+                        <span class="block text-[#A58C67]">
+                        Second life.
+                    </span>
                     </h1>
 
-                    <p class="mt-6 text-base md:text-lg leading-8 text-[#85816F] max-w-md">
+                    <p class="mt-7 max-w-md text-sm md:text-base leading-8 text-[#85816F]">
                         Discover unique pre-loved clothes at prices you'll love. Give great fashion another chance.
                     </p>
 
-                    <div class="mt-9 flex flex-wrap items-center gap-4">
-                        <a href="product-page.html" class="inline-flex items-center gap-3 bg-[#252522] text-white px-8 py-4 text-sm font-medium hover:bg-[#A58C67] transition duration-300 rounded-sm">
-            Shop collection
-            <i class="fa-solid fa-arrow-right"></i>
-          </a>
+                    <!-- ACTIONS -->
+                    <div class="mt-9 flex flex-wrap items-center gap-6">
 
-                        <a href="product-page.html" class="text-sm font-medium text-[#252522] border-b border-[#252522] pb-1 hover:text-[#A58C67] hover:border-[#A58C67] transition">
-            Explore more
-          </a>
+                        <a href="product-page.html" class="inline-flex items-center gap-4 bg-[#252522] text-white px-7 py-4 text-xs font-medium tracking-wide hover:bg-[#A58C67] transition-all duration-300 group">
+
+                        Shop collection
+
+                        <i class="fa-solid fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"></i>
+                    </a>
+
+                        <a href="product-page.html" class="text-xs font-medium text-[#252522] border-b border-[#252522]/50 pb-1 hover:text-[#A58C67] hover:border-[#A58C67] transition">
+                        Explore more
+                    </a>
+
                     </div>
 
-                    <div class="mt-12 flex items-center gap-8 text-xs text-[#85816F]">
+                    <!-- BRAND VALUES -->
+                    <div class="mt-12 pt-7 border-t border-[#252522]/10 flex items-center gap-9">
+
                         <div>
-                            <p class="text-xl font-semibold text-[#252522]">Unique</p>
-                            <p>One-of-a-kind finds</p>
+                            <p class="text-lg font-semibold text-[#252522]">
+                                Unique
+                            </p>
+                            <p class="mt-1 text-[10px] text-[#85816F]">
+                                One-of-a-kind finds
+                            </p>
                         </div>
-                        <div class="w-px h-9 bg-[#D8D3C8]"></div>
+
+                        <div class="w-px h-10 bg-[#D8D3C8]"></div>
+
                         <div>
-                            <p class="text-xl font-semibold text-[#252522]">Affordable</p>
-                            <p>Better prices</p>
+                            <p class="text-lg font-semibold text-[#252522]">
+                                Affordable
+                            </p>
+                            <p class="mt-1 text-[10px] text-[#85816F]">
+                                Better prices
+                            </p>
                         </div>
+
                     </div>
+
                 </div>
 
-                <!-- Image -->
+                <!-- HERO IMAGE -->
                 <div class="relative hero-image">
-                    <div class="absolute -top-5 -right-5 w-32 h-32 bg-[#E8E1D5] rounded-full"></div>
 
-                    <img src="img/hero_image.jpg" alt="Second-hand fashion collection" class="relative z-10 w-full h-[420px] md:h-[560px] object-cover rounded-sm" />
+                    <!-- Decorative background -->
+                    <div class="absolute -top-5 -right-5 w-28 h-28 bg-[#E8E1D5]"></div>
 
-                    <div class="absolute z-20 bottom-6 left-6 bg-white/95 backdrop-blur-sm px-5 py-4 shadow-lg">
-                        <p class="text-xs uppercase tracking-widest text-[#A58C67]">Fashion with purpose</p>
-                        <p class="mt-1 text-lg font-semibold text-[#252522]">Wear it again.</p>
+                    <div class="relative z-10 overflow-hidden">
+
+                        <img src="img/hero_image.jpg" alt="REWEAR vintage men's fashion collection" class="w-full h-[350px] sm:h-[430px] md:h-[460px] lg:h-[500px] object-cover" />
+
+                        <!-- Image overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
+
+                        <!-- Image label -->
+                        <div class="absolute bottom-5 left-5 sm:bottom-7 sm:left-7 bg-[#F7F5F0] px-5 py-4 shadow-lg">
+
+                            <p class="text-[9px] uppercase tracking-[0.2em] text-[#A58C67]">
+                                Fashion with purpose
+                            </p>
+
+                            <p class="mt-1 text-base font-semibold text-[#252522]">
+                                Wear it again.
+                            </p>
+
+                        </div>
+
+
+
                     </div>
+
+                    <!-- Bottom decorative detail -->
+                    <div class="absolute -bottom-5 -left-5 w-24 h-24 bg-[#E8E1D5] -z-0"></div>
+
                 </div>
 
             </div>
         </div>
     </section>
 
-    <!-- Category -->
-    <section class="bg-white py-20">
+
+
+    <!-- SHOP BY CATEGORY -->
+    <section class="bg-white py-20 md:py-24">
+
         <div class="max-w-7xl mx-auto px-5 lg:px-10">
 
-            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+            <!-- Section Header -->
+            <div class="flex items-end justify-between gap-5 mb-10">
+
                 <div>
-                    <span class="text-xs font-semibold tracking-[0.2em] uppercase text-[#A58C67]">
-          Find your style
-        </span>
-                    <h2 class="mt-3 text-3xl md:text-4xl font-semibold text-[#252522]">
+                    <span class="text-[10px] font-semibold tracking-[0.25em] uppercase text-[#A58C67]">
+                    Find your style
+                </span>
+
+                    <h2 class="mt-3 text-3xl md:text-4xl font-semibold tracking-tight text-[#252522]">
                         Shop by category
                     </h2>
                 </div>
 
-                <a href="product-page.html" class="text-sm font-medium text-[#252522] border-b border-[#252522] pb-1 hover:text-[#A58C67] transition">
-        View all categories
-      </a>
-            </div>
+                <a href="product-page.html" class="hidden sm:inline-flex items-center gap-3 text-xs font-medium text-[#252522] border-b border-[#252522]/40 pb-2 hover:text-[#A58C67] hover:border-[#A58C67] transition">
 
-            <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                View all categories
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
 
-                <!-- Men -->
-                <a href="men-page.html" class="group">
-                    <div class="relative overflow-hidden bg-[#F7F5F0]">
-                        <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=700&q=85" alt="Men's fashion" class="w-full h-64 md:h-96 object-cover transition duration-700 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition"></div>
-                        <span class="absolute bottom-5 left-5 text-white text-xl font-semibold">Men</span>
-                    </div>
-                </a>
-
-                <!-- Women -->
-                <a href="women-page.html" class="group">
-                    <div class="relative overflow-hidden bg-[#F7F5F0]">
-                        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85" alt="Women's fashion" class="w-full h-64 md:h-96 object-cover transition duration-700 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition"></div>
-                        <span class="absolute bottom-5 left-5 text-white text-xl font-semibold">Women</span>
-                    </div>
-                </a>
-
-                <!-- Shoes -->
-                <a href="shoes-page.html" class="group">
-                    <div class="relative overflow-hidden bg-[#F7F5F0]">
-                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85" alt="Shoes" class="w-full h-64 md:h-96 object-cover transition duration-700 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition"></div>
-                        <span class="absolute bottom-5 left-5 text-white text-xl font-semibold">Shoes</span>
-                    </div>
-                </a>
-
-
+            </a>
 
             </div>
+
+            <!-- Category Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
+
+                <!-- MEN -->
+                <a href="men-page.html" class="group block">
+
+                    <div class="relative overflow-hidden bg-[#EAE7DF] h-[250px] sm:h-[340px] lg:h-[420px]">
+
+                        <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=85" alt="Men's fashion collection" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-transparent"></div>
+
+
+
+                        <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+
+                            <div>
+
+
+                                <h3 class="mt-1 text-2xl md:text-3xl font-semibold text-white">
+                                    Men
+                                </h3>
+                            </div>
+
+                            <span class="w-9 h-9 rounded-full border border-white/60 flex items-center justify-center text-white transition-all duration-300 group-hover:bg-white group-hover:text-[#252522]">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </span>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+
+                <!-- WOMEN -->
+                <a href="women-page.html" class="group block">
+
+                    <div class="relative overflow-hidden bg-[#EAE7DF] h-[250px] sm:h-[340px] lg:h-[420px]">
+
+                        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85" alt="Women's fashion collection" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-transparent"></div>
+
+
+
+                        <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+
+                            <div>
+
+
+                                <h3 class="mt-1 text-2xl md:text-3xl font-semibold text-white">
+                                    Women
+                                </h3>
+                            </div>
+
+                            <span class="w-9 h-9 rounded-full border border-white/60 flex items-center justify-center text-white transition-all duration-300 group-hover:bg-white group-hover:text-[#252522]">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </span>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+
+                <!-- SHOES -->
+                <a href="shoes-page.html" class="group block col-span-2 lg:col-span-1">
+
+                    <div class="relative overflow-hidden bg-[#EAE7DF] h-[250px] sm:h-[340px] lg:h-[420px]">
+
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85" alt="Shoes collection" class="w-full h-full object-cover transition-transform duration-700  group-hover:scale-110">
+
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-transparent"></div>
+
+
+
+                        <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+
+                            <div>
+
+
+                                <h3 class="mt-1 text-2xl md:text-3xl font-semibold text-white">
+                                    Shoes
+                                </h3>
+                            </div>
+
+                            <span class="w-9 h-9 rounded-full border border-white/60 flex items-center justify-center text-white transition-all duration-300 group-hover:bg-white group-hover:text-[#252522]">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </span>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- Mobile View All -->
+            <a href="product-page.html" class="sm:hidden mt-7 inline-flex items-center gap-3 text-xs font-medium text-[#252522] border-b border-[#252522]/40 pb-2">
+
+            View all categories
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+
+        </a>
+
         </div>
+
     </section>
 
 
 
+
+
     <!-- FEATURED COLLECTION -->
-    <section class="bg-[#F7F5F0] py-20">
+    <section class="bg-[#F7F5F0] py-20 md:py-24">
+
         <div class="max-w-7xl mx-auto px-5 lg:px-10">
 
-            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-10">
+            <!-- Section Header -->
+            <div class="flex items-end justify-between gap-5 mb-10">
+
                 <div>
-                    <span class="text-xs font-semibold tracking-[0.2em] uppercase text-[#A58C67]">
-          Carefully selected
-        </span>
-                    <h2 class="mt-3 text-3xl md:text-4xl font-semibold text-[#252522]">
+                    <span class="text-[10px] font-semibold tracking-[0.25em] uppercase text-[#A58C67]">
+                    Carefully selected
+                </span>
+
+                    <h2 class="mt-3 text-3xl md:text-4xl font-semibold tracking-tight text-[#252522]">
                         Featured collection
                     </h2>
+
                     <p class="mt-3 text-sm text-[#85816F]">
                         Discover unique pieces ready for a new story.
                     </p>
                 </div>
 
-                <a href="product-page.html" class="text-sm font-medium text-[#252522] border-b border-[#252522] pb-1 hover:text-[#A58C67] transition">
-        View all products
-      </a>
-            </div>
+                <a href="product-page.html" class="hidden sm:inline-flex items-center gap-3 text-xs font-medium text-[#252522] border-b border-[#252522]/40 pb-2 hover:text-[#A58C67] hover:border-[#A58C67] transition">
 
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+                View all products
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
 
-                <!-- Product 1 -->
-                <article class="group">
-                    <a href="Product-view-page.html" class="block relative overflow-hidden bg-white">
-                        <span class="absolute top-3 left-3 z-10 bg-white px-3 py-1 text-[10px] uppercase tracking-wider">
-            Unique piece
-          </span>
-                        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=85" alt="Vintage jacket" class="w-full h-64 md:h-80 object-cover transition duration-700 group-hover:scale-105">
-                    </a>
-                    <div class="pt-4">
-                        <p class="text-xs text-[#85816F]">Men / Jackets</p>
-                        <h3 class="mt-1 text-sm font-medium text-[#252522]">Vintage Jacket</h3>
-                        <p class="mt-2 text-sm font-semibold text-[#252522]">180 MAD</p>
-                    </div>
-                </article>
-
-                <!-- Product 2 -->
-                <article class="group">
-                    <a href="Product-view-page.html" class="block relative overflow-hidden bg-white">
-                        <span class="absolute top-3 left-3 z-10 bg-white px-3 py-1 text-[10px] uppercase tracking-wider">
-            Great condition
-          </span>
-                        <img src="https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85" alt="Casual shirt" class="w-full h-64 md:h-80 object-cover transition duration-700 group-hover:scale-105">
-                    </a>
-                    <div class="pt-4">
-                        <p class="text-xs text-[#85816F]">Men / Shirts</p>
-                        <h3 class="mt-1 text-sm font-medium text-[#252522]">Classic Casual Shirt</h3>
-                        <p class="mt-2 text-sm font-semibold text-[#252522]">95 MAD</p>
-                    </div>
-                </article>
-
-                <!-- Product 3 -->
-                <article class="group">
-                    <a href="Product-view-page.html" class="block relative overflow-hidden bg-white">
-                        <span class="absolute top-3 left-3 z-10 bg-white px-3 py-1 text-[10px] uppercase tracking-wider">
-            Unique piece
-          </span>
-                        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=700&q=85" alt="Women's fashion outfit" class="w-full h-64 md:h-80 object-cover transition duration-700 group-hover:scale-105">
-                    </a>
-                    <div class="pt-4">
-                        <p class="text-xs text-[#85816F]">Women / Dresses</p>
-                        <h3 class="mt-1 text-sm font-medium text-[#252522]">Elegant Dress</h3>
-                        <p class="mt-2 text-sm font-semibold text-[#252522]">140 MAD</p>
-                    </div>
-                </article>
-
-                <!-- Product 4 -->
-                <article class="group">
-                    <a href="Product-view-page.html" class="block relative overflow-hidden bg-white">
-                        <span class="absolute top-3 left-3 z-10 bg-white px-3 py-1 text-[10px] uppercase tracking-wider">
-            Great condition
-          </span>
-                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85" alt="Sneakers" class="w-full h-64 md:h-80 object-cover transition duration-700 group-hover:scale-105">
-                    </a>
-                    <div class="pt-4">
-                        <p class="text-xs text-[#85816F]">Shoes / Sneakers</p>
-                        <h3 class="mt-1 text-sm font-medium text-[#252522]">Classic Sneakers</h3>
-                        <p class="mt-2 text-sm font-semibold text-[#252522]">220 MAD</p>
-                    </div>
-                </article>
+            </a>
 
             </div>
+
+            <!-- Dynamic Products -->
+            <div id="featured-products-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8 md:gap-x-6">
+                <!-- Products will be rendered by JavaScript -->
+            </div>
+
+            <!-- Mobile View All -->
+            <a href="product-page.html" class="sm:hidden mt-8 inline-flex items-center gap-3 text-xs font-medium text-[#252522] border-b border-[#252522]/40 pb-2">
+
+            View all products
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+
+        </a>
+
         </div>
+
     </section>
 
-    <!-- BRAND STORY -->
-    <section class="bg-white py-20 md:py-28">
-        <div class="max-w-7xl mx-auto px-5 lg:px-10">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
 
-                <!-- Image -->
+
+    <!-- ABOUT REWEAR -->
+    <section class="bg-white py-20 md:py-28">
+
+        <div class="max-w-7xl mx-auto px-5 lg:px-10">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-center">
+
+                <!-- IMAGE -->
                 <div class="relative">
-                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85" alt="Clothing store interior" class="w-full h-[380px] md:h-[520px] object-cover" />
-                    <div class="absolute -bottom-5 -right-3 md:-right-5 bg-[#E8E1D5] w-28 h-28 -z-0"></div>
+
+                    <div class="absolute -top-5 -left-5 w-24 h-24 bg-[#E8E1D5]"></div>
+
+                    <div class="relative z-10 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85" alt="REWEAR vintage fashion collection" loading="lazy" class="w-full h-[380px] md:h-[520px] object-cover">
+                    </div>
+
+                    <span class="absolute -bottom-5 -right-5 z-20 bg-[#A58C67] text-white px-6 py-5">
+                    <span class="block text-[9px] tracking-[0.2em] uppercase">Our philosophy</span>
+                    <span class="block mt-1 text-lg font-semibold">Wear it again.</span>
+                    </span>
+
                 </div>
 
-                <!-- Content -->
-                <div class="max-w-lg">
-                    <span class="text-xs font-semibold tracking-[0.2em] uppercase text-[#A58C67]">
-          More than fashion
-        </span>
+                <!-- CONTENT -->
+                <div class="max-w-lg md:pl-4">
 
-                    <h2 class="mt-5 text-4xl md:text-5xl font-semibold leading-tight text-[#252522]">
-                        Fashion deserves
-                        <span class="text-[#A58C67]">a second life.</span>
+                    <span class="flex items-center gap-3 text-[10px] font-semibold tracking-[0.25em] uppercase text-[#A58C67]">
+                    <span class="w-8 h-px bg-[#A58C67]"></span> About REWEAR
+                    </span>
+
+                    <h2 class="mt-6 text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.08] text-[#252522]">
+                        Not just clothes.
+                        <span class="block text-[#A58C67]">A second story.</span>
                     </h2>
 
-                    <p class="mt-6 text-base leading-8 text-[#85816F]">
-                        Great clothes deserve to be worn again. We bring together unique pre-loved pieces and give them another chance to become part of someone's story.
+                    <p class="mt-7 text-sm md:text-base leading-8 text-[#85816F]">
+                        We believe great style deserves more than one life. REWEAR brings together unique pre-loved pieces, giving you the chance to discover timeless fashion at prices that make sense.
                     </p>
 
-                    <p class="mt-4 text-base leading-8 text-[#85816F]">
-                        Discover your next favourite piece while making a more thoughtful fashion choice.
+                    <p class="mt-4 text-sm leading-7 text-[#85816F]">
+                        Every piece has a story. Maybe its next chapter starts with you.
                     </p>
 
-                    <a href="product-page.html" class="inline-flex items-center gap-3 mt-8 bg-[#252522] text-white px-8 py-4 text-sm font-medium hover:bg-[#A58C67] transition duration-300">
-          Discover our collection
-          <i class="fa-solid fa-arrow-right"></i>
-        </a>
+                    <a href="product-page.html" class="mt-9 inline-flex items-center gap-4 bg-[#252522] text-white px-7 py-4 text-xs font-medium tracking-wide hover:bg-[#A58C67] transition duration-300 group">
+                    Discover REWEAR
+                    <i class="fa-solid fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"></i>
+                </a>
+
                 </div>
 
             </div>
+
         </div>
+
     </section>
+
 
 
     <!-- WHY CHOOSE US -->
@@ -438,87 +578,103 @@
     </section>
 
 
-    <!-- FOOTER -->
-    <footer class="bg-[#252522] text-white pt-16 pb-8">
-        <div class="max-w-7xl mx-auto px-5 lg:px-10">
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 pb-14">
+    <!-- FOOTER -->
+    <footer class="bg-[#252522] text-[#F7F5F0]">
+
+        <div class="max-w-7xl mx-auto px-5 lg:px-10 pt-16 md:pt-20">
+
+            <!-- Main Footer -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 pb-16">
 
                 <!-- Brand -->
-                <div>
-                    <a href="index.html" class="text-3xl font-bold tracking-tighter">
-          REWEAR<span class="text-[#B4A58A]">.</span>
-        </a>
+                <div class="lg:col-span-1">
 
-                    <p class="mt-5 text-sm text-white/60 leading-7 max-w-xs">
-                        Discover unique pre-loved fashion and give great clothes a second life.
+                    <a href="index.html" class="text-3xl font-semibold ">
+                    REWEAR<span class="text-[#A58C67]">.</span>
+                </a>
+
+                    <p class="mt-6 max-w-xs text-sm leading-7 text-white/50">
+                        Good style deserves another life. Discover carefully selected pre-loved fashion.
                     </p>
 
-                    <div class="flex items-center gap-4 mt-6 text-lg text-white/70">
-                        <a href="#" aria-label="Instagram" class="hover:text-[#B4A58A] transition">
-                            <i class="fa-brands fa-instagram"></i>
-                        </a>
-                        <a href="#" aria-label="Facebook" class="hover:text-[#B4A58A] transition">
-                            <i class="fa-brands fa-facebook-f"></i>
-                        </a>
-                        <a href="#" aria-label="TikTok" class="hover:text-[#B4A58A] transition">
-                            <i class="fa-brands fa-tiktok"></i>
-                        </a>
-                    </div>
                 </div>
 
-                <!-- Shop -->
+                <!-- Explore -->
                 <div>
-                    <h3 class="text-sm font-semibold tracking-wider uppercase">Shop</h3>
+
+                    <h3 class="text-xs uppercase tracking-[0.2em] text-[#A58C67]">
+                        Explore
+                    </h3>
+
                     <ul class="mt-6 space-y-4 text-sm text-white/60">
-                        <li><a href="product-page.html" class="hover:text-white transition">All Products</a></li>
+
+                        <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                        <li><a href="product-page.html" class="hover:text-white transition">Shop All</a></li>
                         <li><a href="men-page.html" class="hover:text-white transition">Men</a></li>
                         <li><a href="women-page.html" class="hover:text-white transition">Women</a></li>
                         <li><a href="shoes-page.html" class="hover:text-white transition">Shoes</a></li>
+
                     </ul>
+
                 </div>
 
-                <!-- Information -->
+                <!-- Help -->
                 <div>
-                    <h3 class="text-sm font-semibold tracking-wider uppercase">Information</h3>
+
+                    <h3 class="text-xs uppercase tracking-[0.2em] text-[#A58C67]">
+                        Help
+                    </h3>
+
                     <ul class="mt-6 space-y-4 text-sm text-white/60">
-                        <li><a href="#" class="hover:text-white transition">About Us</a></li>
-                        <li><a href="contact-page.html" class="hover:text-white transition">Contact</a></li>
-                        <li><a href="terms-condition.html" class="hover:text-white transition">Terms and Conditions</a></li>
-                        <li><a href="Privacy-page.html" class="hover:text-white transition">Privacy Policy</a></li>
+
+                        <li><a href="Account-page.html" class="hover:text-white transition">My Account</a></li>
+                        <li><a href="cart-page.html" class="hover:text-white transition">Shopping Cart</a></li>
+                        <li><a href="contact-page.html" class="hover:text-white transition">Contact Us</a></li>
+
                     </ul>
+
                 </div>
 
-                <!-- Contact -->
+                <!-- Brand Message -->
                 <div>
-                    <h3 class="text-sm font-semibold tracking-wider uppercase">Contact Us</h3>
-                    <ul class="mt-6 space-y-4 text-sm text-white/60">
-                        <li class="flex items-start gap-3">
-                            <i class="fa-regular fa-envelope mt-1"></i>
-                            <span>contact@rewear.ma</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-location-dot mt-1"></i>
-                            <span>Morocco</span>
-                        </li>
-                    </ul>
+
+                    <h3 class="text-xs uppercase tracking-[0.2em] text-[#A58C67]">
+                        Our Philosophy
+                    </h3>
+
+                    <p class="mt-6 text-sm leading-7 text-white/60">
+                        Less waste. More style. A new perspective on the clothes we wear.
+                    </p>
+
+                    <a href="product-page.html" class="inline-block mt-6 text-xs uppercase tracking-[0.15em] border-b border-[#A58C67] pb-2 hover:text-[#A58C67] transition">
+                    Discover REWEAR
+                </a>
+
                 </div>
 
             </div>
 
-            <div class="border-t border-white/10 pt-7 flex flex-col md:flex-row items-center justify-between gap-4">
-                <p class="text-xs text-white/50">
+            <!-- Bottom Footer -->
+            <div class="border-t border-white/10 py-7 flex flex-col md:flex-row justify-between items-center gap-5">
+
+                <p class="text-xs text-white/40">
                     © 2026 REWEAR. All rights reserved.
                 </p>
 
-                <p class="text-xs text-white/50">
-                    Second life. Better style.
+                <p class="text-xs text-white/40 tracking-wide">
+                    GOOD STYLE. SECOND LIFE.
                 </p>
+
             </div>
 
         </div>
+
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="JS/supabase.js"></script>
+    <script src="JS/data/products.js"></script>
     <script src="JS/index.js"></script>
 
 </body>

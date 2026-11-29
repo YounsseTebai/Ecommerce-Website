@@ -1,18 +1,60 @@
-const menuButton = document.getElementById("mobile-menu-button");
-const mobileMenu = document.getElementById("mobile-menu");
+// ========================================
+// MOBILE MENU
+// ========================================
 
-if (menuButton && mobileMenu) {
-    menuButton.addEventListener("click", () => {
-        const isOpen = !mobileMenu.classList.contains("hidden");
+(function() {
 
-        mobileMenu.classList.toggle("hidden");
-        menuButton.setAttribute("aria-expanded", String(!isOpen));
+    const menuButton = document.getElementById("mobile-menu-button");
+    const mobileMenu = document.getElementById("mobile-menu");
 
-        menuButton.innerHTML = isOpen ?
-            '<i class="fa-solid fa-bars"></i>' :
-            '<i class="fa-solid fa-xmark"></i>';
+    if (!menuButton || !mobileMenu) return;
+
+    const menuIcon = menuButton.querySelector("i");
+
+    function openMenu() {
+        mobileMenu.classList.remove("hidden");
+        mobileMenu.classList.add("mobile-menu-open");
+
+        menuIcon.classList.replace("fa-bars", "fa-xmark");
+
+        menuButton.setAttribute("aria-expanded", "true");
+        menuButton.setAttribute("aria-label", "Close menu");
+    }
+
+    function closeMenu() {
+        mobileMenu.classList.remove("mobile-menu-open");
+        mobileMenu.classList.add("hidden");
+
+        menuIcon.classList.replace("fa-xmark", "fa-bars");
+
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open menu");
+    }
+
+    menuButton.addEventListener("click", function() {
+
+        const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+
+        if (isOpen) {
+            closeMenu();
+        } else {
+            openMenu();
+        }
+
     });
-}
+
+    mobileMenu.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", closeMenu);
+    });
+
+    window.addEventListener("resize", function() {
+        if (window.innerWidth >= 768) {
+            closeMenu();
+        }
+    });
+
+})();
+
 
 // Update Shopping Cart Counter
 function updateCartCount() {
@@ -1118,5 +1160,144 @@ if (orderNowButton) {
         }, 1000);
 
     }, 6000);
+
+})();
+
+
+
+/* ========================================
+   REWEAR FEATURED PRODUCTS
+======================================== */
+
+(function() {
+
+    const featuredGrid = document.getElementById("featured-products-grid");
+
+    if (!featuredGrid || typeof productData === "undefined") return;
+
+    const featuredProducts = productData
+        .filter(product => product.featured)
+        .slice(0, 4);
+
+    if (featuredProducts.length === 0) {
+        featuredGrid.textContent = "No featured products available.";
+        return;
+    }
+
+    featuredProducts.forEach(product => {
+
+        // Product Card
+        const card = document.createElement("a");
+
+        card.href = `Product-view-page.html?id=${product.id}`;
+        card.className = "group block";
+
+        // Image Container
+        const imageWrapper = document.createElement("div");
+
+        imageWrapper.className =
+            "relative overflow-hidden bg-[#EAE7DF] aspect-[3/4]";
+
+        // Product Image
+        const image = document.createElement("img");
+
+        image.src = product.images[0];
+        image.alt = product.name;
+        image.loading = "lazy";
+
+        image.className =
+            "w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105";
+
+        // Condition Badge
+        const badge = document.createElement("span");
+
+        badge.textContent = product.condition || "Pre-loved";
+
+        badge.className =
+            "absolute top-3 left-3 bg-white/95 text-[#252522] px-3 py-1.5 text-[9px] uppercase tracking-wider";
+
+        imageWrapper.append(image, badge);
+
+        // Product Information
+        const information = document.createElement("div");
+        information.className = "pt-4";
+
+        // Category
+        const category = document.createElement("p");
+
+        const categoryNames = {
+            men: "Men",
+            women: "Women",
+            shoes: "Shoes"
+        };
+
+        category.textContent =
+            categoryNames[product.category] || product.category;
+
+        category.className =
+            "text-[10px] text-[#85816F] uppercase tracking-wider";
+
+        // Product Name
+        const name = document.createElement("h3");
+
+        name.textContent = product.name;
+
+        name.className =
+            "mt-1 text-sm font-medium text-[#252522] transition-colors group-hover:text-[#A58C67]";
+
+        // Price
+        const price = document.createElement("p");
+
+        price.textContent = `${product.price} MAD`;
+
+        price.className =
+            "mt-2 text-sm font-semibold text-[#252522]";
+
+        information.append(category, name, price);
+
+        card.append(imageWrapper, information);
+
+        featuredGrid.appendChild(card);
+
+    });
+
+})();
+
+
+// ========================================
+// ACTIVE NAVIGATION
+// ========================================
+
+(function() {
+
+    const currentPage = window.location.pathname
+        .split("/")
+        .pop()
+        .toLowerCase();
+
+    const pageLinks = {
+        "index.html": "Home",
+        "product-page.html": "Shop",
+        "men-page.html": "Men",
+        "women-page.html": "Women",
+        "shoes-page.html": "Shoes",
+        "contact-page.html": "Contact"
+    };
+
+    const activePage = pageLinks[currentPage];
+
+    if (!activePage) return;
+
+    document.querySelectorAll(".nav-link, .mobile-nav-link").forEach(link => {
+
+        if (link.textContent.trim() === activePage) {
+
+            link.classList.add("active");
+
+            link.setAttribute("aria-current", "page");
+
+        }
+
+    });
 
 })();
