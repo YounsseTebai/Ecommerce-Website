@@ -13,24 +13,52 @@ const supabaseClient = window.supabase.createClient(
 );
 
 
+
 // ========================================
-// TEST DATABASE CONNECTION
+// LOAD PRODUCTS FROM SUPABASE
 // ========================================
 
-async function testSupabaseConnection() {
+async function loadProductsFromSupabase() {
 
     const { data, error } = await supabaseClient
         .from("products")
-        .select("*");
+        .select(`
+            *,
+            product_variants (
+                id,
+                size,
+                stock_quantity
+            )
+        `)
+        .eq("is_active", true)
+        .order("id");
 
     if (error) {
-        console.error("Supabase Error:", error.message);
-        return;
+        console.error("Products loading error:", error.message);
+        return [];
     }
 
-    console.log("Products loaded from Supabase:", data);
+    const products = data.map(product => ({
+        id: product.id,
+        name: product.name,
+        category: product.category,
+        price: Number(product.price),
+        description: product.description || "",
+        images: product.images || [],
+        condition: product.condition,
+        featured: product.featured,
 
-    console.log("Total products:", data.length);
+        sizes: product.product_variants.map(variant => variant.size),
+
+        variants: product.product_variants.map(variant => ({
+            id: variant.id,
+            size: variant.size,
+            stock: variant.stock_quantity
+        }))
+    }));
+
+    console.log("Products loaded:", products);
+    console.log("Total products:", products.length);
+
+    return products;
 }
-
-testSupabaseConnection();

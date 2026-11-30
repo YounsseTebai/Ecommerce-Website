@@ -7,25 +7,16 @@
     <link rel="stylesheet" href="CSS/style.css">
     <!-- TailwindCss -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="CSS/style.css">
     <!-- Font Awesome 6.5 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer"
     />
     <link rel="shortcut icon" href="img/logo.png" type="image/x-icon" />
-    <!-- Inter -->
+    <!-- Font Family -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
-    <!-- Styling p and span -->
-    <style>
-        @layer base {
-            p,
-            span {
-                font-family: "Inter";
-            }
-        }
-    </style>
-
-    <title>REWEAR - View Product</title>
+    <link href="https://fonts.googleapis.com/css2?family=Geom:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet" />
+    <title>REWEAR - Order Success</title>
 </head>
 
 <body class="bg-gray-50 text-gray-800 font-[Geom]">
@@ -50,13 +41,38 @@
                 Your order has been received successfully. We will contact you to confirm delivery.
             </p>
 
-            <p class="text-sm text-[#85816F] mb-2">
-                Your Order Number
-            </p>
+            <div class="mb-8">
+                <p class="text-sm text-[#85816F] mb-2">
+                    Your Order Number
+                </p>
 
-            <p id="order-number" class="text-xl font-bold mb-8">
-                Loading...
-            </p>
+                <p id="order-number" class="text-xl font-bold">
+                    Loading...
+                </p>
+
+                <p id="order-status" class="text-xs text-[#A58C67] mt-3">
+                    Checking order status...
+                </p>
+                <div class="border-t border-[#252522]/10 pt-6 mt-6 text-left">
+
+                    <h2 class="text-lg font-semibold mb-5">
+                        Order Summary
+                    </h2>
+
+                    <div id="success-order-items" class="space-y-4">
+                        <!-- Order items will appear here -->
+                    </div>
+
+                    <div class="flex justify-between items-center border-t border-[#252522]/10 pt-5 mt-6">
+                        <span class="text-sm text-[#85816F]">Total</span>
+
+                        <span id="success-order-total" class="font-bold text-lg">
+            0 MAD
+        </span>
+                    </div>
+
+                </div>
+            </div>
 
             <a href="product-page.html" class="block bg-[#252522] text-white py-4 rounded-full hover:bg-[#A58C67] transition">
             Continue Shopping
@@ -66,16 +82,80 @@
 
     </main>
     <script>
-        const orders = JSON.parse(localStorage.getItem("rewear-orders")) || [];
+        // ========================================
+        // ORDER SUCCESS PAGE
+        // ========================================
 
-        const latestOrder = orders[orders.length - 1];
+        const savedOrder = JSON.parse(
+            localStorage.getItem("rewear-last-order") || "null"
+        );
 
-        if (latestOrder) {
-            document.getElementById("order-number").textContent = latestOrder.id;
+        const orderNumber = document.getElementById("order-number");
+        const orderStatus = document.getElementById("order-status");
+        const orderItems = document.getElementById("success-order-items");
+        const orderTotal = document.getElementById("success-order-total");
+
+        if (!savedOrder) {
+
+            orderNumber.textContent = "No order found";
+            orderStatus.textContent = "";
+
+            orderItems.innerHTML = `
+            <p class="text-sm text-[#85816F]">
+                We couldn't find your order details.
+            </p>
+        `;
+
         } else {
-            document.getElementById("order-number").textContent = "No order found";
+
+            orderNumber.textContent = `#${savedOrder.id}`;
+            orderStatus.textContent = `Status: ${savedOrder.status}`;
+
+            orderItems.innerHTML = "";
+
+            savedOrder.items.forEach(item => {
+
+                const itemElement = document.createElement("div");
+
+                itemElement.className = "flex gap-4 items-center";
+
+                const image = document.createElement("img");
+                image.src = item.image;
+                image.alt = item.name;
+                image.className = "w-16 h-20 object-cover rounded-lg";
+
+                const details = document.createElement("div");
+                details.className = "flex-1";
+
+                const name = document.createElement("h3");
+                name.className = "font-medium text-sm";
+                name.textContent = item.name;
+
+                const size = document.createElement("p");
+                size.className = "text-xs text-[#85816F] mt-1";
+                size.textContent = `Size: ${item.size}`;
+
+                const quantity = document.createElement("p");
+                quantity.className = "text-xs text-[#85816F] mt-1";
+                quantity.textContent = `Quantity: ${item.quantity}`;
+
+                const price = document.createElement("p");
+                price.className = "text-sm font-semibold mt-2";
+                price.textContent =
+                    `${Number(item.price) * Number(item.quantity)} MAD`;
+
+                details.append(name, size, quantity, price);
+                itemElement.append(image, details);
+
+                orderItems.appendChild(itemElement);
+
+            });
+
+            orderTotal.textContent = `${savedOrder.total} MAD`;
+
         }
     </script>
+
 </body>
 
 </html>

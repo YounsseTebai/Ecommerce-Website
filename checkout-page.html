@@ -165,6 +165,13 @@
 
                                 <textarea id="customer-address" name="address" required rows="4" placeholder="Street, building, apartment..." class="w-full bg-white border border-[#252522]/15 rounded-xl px-4 py-4 outline-none focus:border-[#A58C67] resize-none"></textarea>
                             </div>
+                            <div>
+                                <label for="customer-notes" class="block text-sm font-medium mb-2">
+        Order Notes (Optional)
+    </label>
+
+                                <textarea id="customer-notes" name="notes" rows="3" placeholder="Any additional delivery instructions..." class="w-full bg-white border border-[#252522]/15 rounded-xl px-4 py-4 outline-none focus:border-[#A58C67] resize-none"></textarea>
+                            </div>
 
                         </div>
                     </div>
@@ -251,9 +258,10 @@
 
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="JS/supabase.js"></script>
     <script src="JS/data/products.js"></script>
     <script src="JS/index.js"></script>
-
 </body>
 
 </html>
